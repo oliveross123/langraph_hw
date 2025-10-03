@@ -4,18 +4,37 @@ from langchain_openai import ChatOpenAI
 from langchain_core.tools import tool
 from langchain_core.output_parsers import StrOutputParser
 from langgraph_supervisor import create_supervisor
-from agent_researcher import researcher_agent
+from agent_web import web_agent
 from agent_coder import coder_agent
+from agent_chat import chat_agent
+from agent_translation import translation_agent
+from agent_wikipedia import wikipedia_agent
+from agent_pdf import pdf_agent
 
 
 # model
 llm = ChatOpenAI(model="gpt-4.1-mini", temperature=0)
 
 supervisor_agent = create_supervisor(
-    agents=[coder_agent, researcher_agent],
+    agents=[
+        chat_agent,
+        translation_agent,
+        wikipedia_agent,
+        web_agent,
+        coder_agent,
+        pdf_agent
+    ],
     model=llm,
     prompt=(
-        "You manage a team. Assign work to them."
+        "You are a supervisor managing a team of specialized agents. "
+        "Analyze the user's request and assign it to the most appropriate agent:\n"
+        "- chat: general conversation, greetings, questions without specific tools\n"
+        "- translation: translate text between languages\n"
+        "- wikipedia: explain concepts, definitions, general knowledge\n"
+        "- web: search the web for current information\n"
+        "- coder: write and execute Python code, create charts/graphs\n"
+        "- pdf: load PDF files and answer questions about their content\n"
+        "Choose wisely based on the user's needs."
     )
 )
 

@@ -11,13 +11,13 @@ _ = load_dotenv(find_dotenv())  # read local .env file
 llm = ChatOpenAI(model="gpt-4.1-nano", temperature=0)
 
 # agent
-researcher_agent = create_react_agent(
-    name="researcher",
+web_agent = create_react_agent(
+    name="web",
     model=llm,  
     tools=[TavilySearchResults(max_results=3)],  
     prompt="You are a web researcher. If you or any of the other assistants have the final answer or deliverable, prefix your response with [[[[FINAL ANSWER]]]] so the team knows to stop."  
 )
 
 # Visualize the agent graph
-visualize(researcher_agent, "researcher_agent.png")
+visualize(web_agent, "web_agent.png")
 

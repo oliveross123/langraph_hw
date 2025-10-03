@@ -3,6 +3,7 @@ import json
 from visualizer import visualize
 from agent_supervisor import supervisor_agent
 from langchain_core.messages import AIMessage, HumanMessage
+from memory import memory
 
 _ = load_dotenv(find_dotenv())  # read local .env file
 
@@ -10,8 +11,8 @@ _ = load_dotenv(find_dotenv())  # read local .env file
 # ---------------------------
 # Define the graph
 # ---------------------------
-# Compile and run
-graph = supervisor_agent.compile()
+# Compile with memory checkpointer
+graph = supervisor_agent.compile(checkpointer=memory)
 
 # Visualize the graph
 visualize(graph, "graph.png")
@@ -19,15 +20,16 @@ visualize(graph, "graph.png")
 # ---------------------------
 # Run the graph
 # ---------------------------
-result = graph.invoke({
-    "messages": [
-        HumanMessage(
-                content="Give me investment advice for MSFT stock and save it into a file. "
-                "Then use yfinance to download MSFT historical data from 2024-01-01 to today, "
-                "draw a graph of the close price and save it into msft_close_price.png file."
+result = graph.invoke(
+    {
+        "messages": [
+            HumanMessage(
+                content="Co to je borelioza a jak se léčí?"
             )
-    ]
-})
+        ]
+    },
+    config={"configurable": {"thread_id": "1"}}  # Thread ID pro ukládání konverzací
+)
 
 for m in result["messages"]:
     print("=== EVENT ===")
