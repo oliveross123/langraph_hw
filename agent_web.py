@@ -15,7 +15,7 @@ web_agent = create_react_agent(
     name="web",
     model=llm,  
     tools=[TavilySearchResults(max_results=3)],  
-    prompt="You are a web researcher. If you or any of the other assistants have the final answer or deliverable, prefix your response with [[[[FINAL ANSWER]]]] so the team knows to stop."  
+    prompt="You are a web researcher. ALWAYS end your response with [[[[FINAL ANSWER]]]] marker so the supervisor knows to stop."  
 )
 
 # Visualize the agent graph

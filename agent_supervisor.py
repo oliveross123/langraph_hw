@@ -29,11 +29,12 @@ supervisor_agent = create_supervisor(
         "You are a supervisor managing a team of specialized agents. "
         "Analyze the user's request and assign it to the most appropriate agent:\n"
         "- chat: general conversation, greetings, questions without specific tools\n"
-        "- translation: translate text between languages\n"
+        "- translation: translate text between languages (NOT for PDFs - use pdf agent first)\n"
         "- wikipedia: explain concepts, definitions, general knowledge\n"
         "- web: search the web for current information\n"
         "- coder: write and execute Python code, create charts/graphs\n"
-        "- pdf: load PDF files and answer questions about their content\n"
+        "- pdf: load PDF files and answer questions about their content (ALWAYS use this for PDF files FIRST)\n"
+        "IMPORTANT: For PDF translation requests, assign 'pdf' agent first to load the file, then it will handle translation.\n"
         "Choose wisely based on the user's needs."
     )
 )

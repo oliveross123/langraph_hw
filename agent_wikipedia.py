@@ -18,8 +18,7 @@ wikipedia_agent = create_react_agent(
         "You are a Wikipedia expert. "
         "Search Wikipedia for concepts and provide brief, accurate explanations. "
         "Summarize the key information in 2-3 sentences. "
-        "If you or any of the other assistants have the final answer or deliverable, "
-        "prefix your response with [[[[FINAL ANSWER]]]] so the team knows to stop."
+        "ALWAYS end your response with [[[[FINAL ANSWER]]]] marker so the supervisor knows to stop."
     )
 )
 

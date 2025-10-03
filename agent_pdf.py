@@ -19,8 +19,7 @@ pdf_agent = create_react_agent(
         "First, load PDF files using load_pdf tool. "
         "Then answer questions about the documents using query_pdf tool. "
         "Provide accurate answers based on the retrieved context. "
-        "If you or any of the other assistants have the final answer or deliverable, "
-        "prefix your response with [[[[FINAL ANSWER]]]] so the team knows to stop."
+        "ALWAYS end your final response with [[[[FINAL ANSWER]]]] marker so the supervisor knows to stop."
     )
 )
 

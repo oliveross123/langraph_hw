@@ -23,6 +23,12 @@ def create_supervisor(agents: list, model, prompt: str):
 
     # Supervisor function
     def supervisor_node(state: MessagesState):
+        # Check if last message from agent contains FINAL ANSWER
+        if state["messages"]:
+            last_msg = state["messages"][-1]
+            if hasattr(last_msg, 'content') and "[[[[FINAL ANSWER]]]]" in last_msg.content:
+                return Command(goto=END)
+
         messages = [
             {"role": "system", "content": system_prompt.format(options=str(options))},
         ] + state["messages"]
@@ -33,15 +39,11 @@ def create_supervisor(agents: list, model, prompt: str):
         next_agent = None
         content = response.content.lower()
 
-        # Check if response contains FINAL ANSWER marker
-        if "[[[[final answer]]]]" in content:
-            next_agent = "FINISH"
-        else:
-            # Simple logic: look for agent names in response
-            for agent_name in agent_names:
-                if agent_name.lower() in content:
-                    next_agent = agent_name
-                    break
+        # Simple logic: look for agent names in response
+        for agent_name in agent_names:
+            if agent_name.lower() in content:
+                next_agent = agent_name
+                break
 
         # Default to FINISH if no agent found
         if next_agent is None:
